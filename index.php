@@ -6,27 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="./css/style.css">
-    <style>
-.jumbotron {
-            height: 550px;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./images/hotel.jpg');
-            background-size: cover;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .jumbotron h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-        }
-
-        .jumbotron p {
-            font-size: 1.5rem;
-        }
-    </style>
 </head>
 <body>
 
@@ -34,7 +13,7 @@
 include('navbar.php');
 ?>
 
-<div class="jumbotron text-center">
+<div class="hero">
     <h1>Welcome to POS & Retail Management System</h1>
     <p>Optimize Your Business Operations with Efficient Point of Sale and Retail Management</p>
     <a href="login.php" class="btn btn-primary btn-lg">Login to Manage Your Business</a>

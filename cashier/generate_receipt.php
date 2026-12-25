@@ -71,8 +71,8 @@ foreach ($order_items as $item) {
     $pdf->SetFont('Arial','',12);
     $pdf->Cell(40,10,$item['product_name'],1);
     $pdf->Cell(40,10,$item['quantity'],1);
-    $pdf->Cell(40,10,'$'.$item['price'],1);
-    $pdf->Cell(40,10,'$'.$total,1);
+    $pdf->Cell(40,10,'Rs '.$item['price'],1);
+    $pdf->Cell(40,10,'Rs '.$total,1);
     $pdf->Ln();
 }
 
@@ -80,6 +80,6 @@ foreach ($order_items as $item) {
 $pdf->SetFont('Arial','B',12);
 $pdf->Cell(120,10,'Total Amount',1);
 $pdf->SetFont('Arial','',12);
-$pdf->Cell(40,10,'$'.$total_amount,1);
+$pdf->Cell(40,10,'Rs '.$total_amount,1);
 $pdf->Output();
 ?>

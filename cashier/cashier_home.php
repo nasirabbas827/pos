@@ -50,21 +50,6 @@ if(mysqli_num_rows($result) == 0) {
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .product-card {
-            width: 18rem;
-            height: 30rem; /* Fixed height for consistent card size */
-            margin-bottom: 20px;
-        }
-        .product-card .card-img-top {
-            width: 100%;
-            height: 12rem; /* Fixed height for consistent image size */
-            object-fit: cover; /* Ensure images retain their aspect ratio */
-        }
-        .product-card .card-body {
-            height: 100%; /* Fill entire card body */
-        }
-    </style>
 </head>
 <body>
     <?php include 'navbar.php'; ?>
@@ -103,13 +88,20 @@ if(mysqli_num_rows($result) == 0) {
                         $add_to_cart_button = '<button class="btn btn-primary" disabled>Out of Stock</button>';
                     }
 
+                    $img_path = '../admin/product_images/' . $row['picture'];
+                    if (!empty($row['picture']) && file_exists($img_path)) {
+                        $product_img = '<img src="../admin/product_images/' . $row['picture'] . '" class="card-img-top product-img" alt="' . $row['product_name'] . '">';
+                    } else {
+                        $product_img = '<div class="product-img-fallback">' . htmlspecialchars(strtoupper(substr($row['product_name'], 0, 1))) . '</div>';
+                    }
+
                     echo '<div class="col-md-4">
                             <div class="card product-card">
-                                <img src="../admin/product_images/' . $row['picture'] . '" class="card-img-top product-img" alt="' . $row['product_name'] . '">
+                                ' . $product_img . '
                                 <div class="card-body">
                                     <h5 class="card-title">' . $row['product_name'] . '</h5>
                                     <p class="card-text">' . $row['description'] . '</p>
-                                    <p class="card-text">Price: $' . $row['price'] . '</p>
+                                    <p class="card-text">Price: Rs ' . $row['price'] . '</p>
                                     <p class="card-text">Category: ' . $row['category_name'] . '</p>
                                     <p class="card-text">Quantity: ' . $row['quantity'] . '</p>
                                     ' . $add_to_cart_button . '

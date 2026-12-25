@@ -39,11 +39,6 @@ $totalOrders = mysqli_fetch_assoc($totalOrdersQuery)['total'];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .card{
-            margin-top: 20px;
-        }
-    </style>
 </head>
 <body>
 
@@ -56,7 +51,7 @@ include('navbar.php');
        
         <!-- Total Categories Card -->
         <div class="col-md-4">
-            <div class="card">
+            <div class="card stat-card">
                 <div class="card-body">
                     <h5 class="card-title">Total Categories</h5>
                     <p class="card-text"><?php echo $totalCategories; ?></p>
@@ -65,7 +60,7 @@ include('navbar.php');
         </div>
         <!-- Total Products Card -->
         <div class="col-md-4">
-            <div class="card">
+            <div class="card stat-card stat-cyan">
                 <div class="card-body">
                     <h5 class="card-title">Total Products</h5>
                     <p class="card-text"><?php echo $totalProducts; ?></p>
@@ -74,7 +69,7 @@ include('navbar.php');
         </div>
         <!-- Total Low Quantity Products Card -->
         <div class="col-md-4">
-            <div class="card">
+            <div class="card stat-card stat-yellow">
                 <div class="card-body">
                     <h5 class="card-title">Total Low Stock Products</h5>
                     <p class="card-text"><?php echo $totalLowQuantityProducts; ?></p>
@@ -83,7 +78,7 @@ include('navbar.php');
         </div>
         <!-- Total Orders Card -->
         <div class="col-md-4">
-            <div class="card">
+            <div class="card stat-card stat-navy">
                 <div class="card-body">
                     <h5 class="card-title">Total Orders</h5>
                     <p class="card-text"><?php echo $totalOrders; ?></p>

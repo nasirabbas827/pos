@@ -56,42 +56,6 @@ $result = mysqli_query($conn, $sql);
     <title>Product List</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/style.css">
-
-    <style>
-        .wrapper {
-            width: 80%;
-            margin: 0 auto;
-        }
-
-        .low-stock-alert {
-            background-color: #ffcccc; /* Red background */
-            animation: blinker 1s linear infinite; /* Blinking animation */
-            color: red;
-            font-size: 40px;
-        }
-
-        @keyframes blinker {
-            50% {
-                opacity: 0;
-            }
-        }
-
-        img.product-img {
-            max-width: 100px;
-            max-height: 100px;
-        }
-    </style>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            // Check for low stock and display alert
-            var lowStockAlerts = document.querySelectorAll('.low-stock-alert');
-
-            lowStockAlerts.forEach(function (element) {
-                var productName = element.closest('tr').querySelector('td:nth-child(3)').innerText;
-                alert("Low stock alert: " + productName + " is running low on stock!");
-            });
-        });
-    </script>
 </head>
 <body>
     <?php include('navbar.php'); ?>
@@ -103,7 +67,7 @@ $result = mysqli_query($conn, $sql);
         <?php if (!empty($error_message)): ?>
             <div class="alert alert-danger"><?php echo $error_message; ?></div>
         <?php endif; ?>
-        <table class="table table-bordered">
+        <table class="table table-bordered table-pos">
             <a href="add_product.php" class="btn btn-outline-dark m-3 float-right">Add Product</a>
             <thead>
                 <tr>
@@ -122,13 +86,20 @@ $result = mysqli_query($conn, $sql);
                 <?php while ($row = mysqli_fetch_assoc($result)): ?>
                     <tr>
                         <td><?php echo $row['product_id']; ?></td>
-                        <td><img src="../admin/product_images/<?php echo htmlspecialchars($row['picture']); ?>" alt="<?php echo $row['name']; ?>" class="product-img"></td>
+                        <td><?php
+                            $img_path = '../admin/product_images/' . $row['picture'];
+                            if (!empty($row['picture']) && file_exists($img_path)) {
+                                echo '<img src="../admin/product_images/' . htmlspecialchars($row['picture']) . '" alt="' . htmlspecialchars($row['name']) . '" class="product-img">';
+                            } else {
+                                echo '<div class="product-img-fallback thumb">' . htmlspecialchars(strtoupper(substr($row['name'], 0, 1))) . '</div>';
+                            }
+                        ?></td>
                         <td><?php echo $row['name']; ?></td>
                         <td><?php echo $row['description']; ?></td>
                         <td><?php echo $row['price']; ?></td>
                         <td><?php echo $row['quantity']; ?></td>
                         <td><?php echo $row['category_name']; ?></td>
-                        <td class="<?php echo ($row['low_stock_alert'] == 1) ? 'low-stock-alert' : ''; ?>"><?php echo ($row['low_stock_alert'] == 1) ? 'Low Stock' : 'No'; ?></td>
+                        <td><?php echo ($row['low_stock_alert'] == 1) ? '<span class="badge-lowstock">Low Stock</span>' : 'No'; ?></td>
                         <td>
                             <a href="edit_product.php?product_id=<?php echo $row['product_id']; ?>" class="btn btn-sm btn-primary">Edit</a>
                             <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" style="display: inline-block;">

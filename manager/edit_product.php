@@ -80,7 +80,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Close connection
-    mysqli_close($conn);
 } else {
     // Retrieve product information from database
     $sql = "SELECT name, description, price, quantity, category_id FROM products WHERE product_id = ?";
